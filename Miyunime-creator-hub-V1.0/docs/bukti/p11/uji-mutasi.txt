@@ -1,0 +1,12 @@
+DITANGKAP  (1 tes gagal)  kuota: batas LATE '<' diubah jadi '<='
+DITANGKAP  (4 tes gagal)  Instagram: cek host dihapus
+DITANGKAP  (1 tes gagal)  judul: batas 120 diubah 121
+DITANGKAP  (8 tes gagal)  CSV: perlindungan injeksi rumus dihapus
+DITANGKAP  (2 tes gagal)  filter: tanggal akhir tidak lagi inklusif
+DITANGKAP  (4 tes gagal)  otorisasi: laporan terbuka untuk semua peran
+DITANGKAP  (2 tes gagal)  otorisasi: /api/users terbuka untuk creator
+DITANGKAP  (4 tes gagal)  kuota bulanan: pemotongan akhir bulan dihapus
+DITANGKAP  (2 tes gagal)  BUG-001 dikembalikan: seed menghapus berkas lagi
+DITANGKAP  (2 tes gagal)  BUG-002 dikembalikan: aturan [hidden] dihapus
+DITANGKAP  (4 tes gagal)  sandi: verifikasi selalu true
+DITANGKAP  (3 tes gagal)  Esc: karakter < tidak lagi di-escape

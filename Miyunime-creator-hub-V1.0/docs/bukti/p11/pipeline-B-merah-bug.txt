@@ -1,0 +1,26 @@
+
+ PIPELINE  branch=demo/gagal-bug-aturan-kuota  commit=c86feab
+           "feat: ubah aturan keterlambatan kuota (SENGAJA SALAH untuk demo pipeli"
+ ------------------------------------------------------------
+ [ OK ] 1. Install (npm ci)               1s
+ [ OK ] 2. Build (npm run build)          0s
+ [FAIL] 3. Unit test (gerbang 200)        12s
+        |   Lulus                  419
+        |   Gagal                  2
+        |   Dibatalkan/dilewati    0/0
+        |   Minimum yang diwajibkan 200
+        | 
+        | HASIL: GAGAL, deploy DIBLOKIR
+        |   - 2 tes gagal, 0 dibatalkan
+        |   tes gagal: ComputeQuotaStatus: tepat di batas akhir periode masih IN_PROGRESS, 1 milidetik setelahnya LATE
+        |   tes gagal: Aturan bisnis murni (unit): tautan, kuota, dan validasi konten
+        |   tes gagal: batas: akhir periode tepat sama dengan sekarang masih berjalan
+        |   tes gagal: UNIT ComputeQuotaStatus: status kuota
+        |   (log lengkap: test-results.log)
+ [ - ] 4. Deploy ke live                  DILEWATI
+ [ - ] 5. Smoke test live                 DILEWATI
+ ------------------------------------------------------------
+ HASIL   : MERAH di tahap "3. Unit test (gerbang 200)".
+ EFEK    : tahap setelahnya DILEWATI, tidak ada deploy.
+ VERSI LIVE: 762bc08 (TIDAK BERUBAH, pengguna tetap memakai versi hijau terakhir)
+

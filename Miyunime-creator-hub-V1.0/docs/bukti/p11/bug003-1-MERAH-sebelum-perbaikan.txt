@@ -1,0 +1,87 @@
+▶ UNIT ComputeQuotaEnd: akhir periode kuota dihitung server
+  ✔ WEEKLY 2026-10-01: mingguan biasa (0.879517ms)
+  ✔ WEEKLY 2026-12-28: mingguan melewati pergantian tahun (0.09779ms)
+  ✔ WEEKLY 2028-02-26: mingguan melewati 29 Februari (tahun kabisat) (0.072005ms)
+  ✔ WEEKLY 2026-02-25: mingguan melewati Februari bukan kabisat (1.088139ms)
+  ✔ MONTHLY 2026-10-01: bulanan dari tanggal 1 berakhir di akhir bulan (0.092018ms)
+  ✔ MONTHLY 2026-10-15: bulanan dari pertengahan bulan (0.055409ms)
+  ✔ MONTHLY 2026-12-01: bulanan Desember (0.10423ms)
+  ✔ MONTHLY 2026-12-31: bulanan dari 31 Desember ke Januari (0.165631ms)
+  ✔ MONTHLY 2026-01-31: 31 Januari dipotong ke akhir Februari (28 hari) (0.147746ms)
+  ✔ MONTHLY 2028-01-31: 31 Januari dipotong ke akhir Februari kabisat (29 hari) (0.223033ms)
+  ✔ MONTHLY 2026-03-31: 31 Maret dipotong ke 30 April (0.057322ms)
+  ✔ MONTHLY 2026-05-31: 31 Mei dipotong ke 30 Juni (0.041736ms)
+  ✔ MONTHLY 2026-11-30: 30 November ke Desember (0.038102ms)
+  ✔ periode berikutnya dimulai tepat 1 milidetik setelah akhir (tanpa celah atau tumpang tindih) (0.071467ms)
+  ✔ sepanjang 2 tahun, akhir selalu setelah mulai dengan durasi wajar (mingguan 7 hari, bulanan 27 sampai 31 hari) (2.093262ms)
+✔ UNIT ComputeQuotaEnd: akhir periode kuota dihitung server (6.216727ms)
+▶ UNIT ParseStartDate: tanggal mulai kuota
+  ✔ menerima: tanggal biasa (0.259325ms)
+  ✔ menerima: ISO penuh dengan Z (0.08003ms)
+  ✔ menerima: jam diabaikan (selalu tengah malam UTC) (0.038673ms)
+  ✔ menerima: 29 Februari tahun kabisat (0.035773ms)
+  ✔ menerima: spasi di tepi dipangkas (0.033871ms)
+  ✔ menerima: 31 Desember (0.033318ms)
+  ✔ menolak: tanggal fiktif 30 Februari (0.048559ms)
+  ✔ menolak: 29 Februari bukan tahun kabisat (0.0333ms)
+  ✔ menolak: bulan 13 (0.072785ms)
+  ✔ menolak: bulan 00 (0.043645ms)
+  ✔ menolak: hari 32 (0.045154ms)
+  ✔ menolak: hari 00 (0.033178ms)
+  ✔ menolak: tahun 2 digit (0.030552ms)
+  ✔ menolak: pemisah garis miring (0.029718ms)
+  ✔ menolak: string kosong (0.031689ms)
+  ✔ menolak: teks (0.030765ms)
+  ✔ menolak: null (0.035717ms)
+  ✔ menolak: undefined (0.029327ms)
+  ✔ menolak: angka (0.029507ms)
+  ✔ menolak: objek (0.061978ms)
+  ✖ menolak: waktu sampah setelah T (BUG-003) (0.672023ms)
+  ✔ menolak: teks sampah setelah tanggal (0.052093ms)
+✖ UNIT ParseStartDate: tanggal mulai kuota (2.14676ms)
+▶ UNIT ComputeQuotaStatus: status kuota
+  ✔ target tercapai tepat (0.110841ms)
+  ✔ melebihi target (0.040016ms)
+  ✔ target 0 selalu terpenuhi (0.035937ms)
+  ✔ kurang dan periode masih berjalan (0.035782ms)
+  ✔ belum ada upload dan periode berjalan (0.0344ms)
+  ✔ kurang dan periode sudah lewat (0.03419ms)
+  ✔ nol upload dan periode lewat (0.0361ms)
+  ✔ terpenuhi walau periode sudah lewat (0.092253ms)
+  ✔ batas: akhir periode tepat sama dengan sekarang masih berjalan (0.044072ms)
+  ✔ batas: 1 milidetik setelah akhir periode menjadi terlambat (0.757927ms)
+  ✔ batas: 1 milidetik sebelum akhir periode masih berjalan (0.063987ms)
+✔ UNIT ComputeQuotaStatus: status kuota (1.481295ms)
+ℹ tests 48
+ℹ suites 3
+ℹ pass 47
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 138.963188
+
+✖ failing tests:
+
+test at test/unit-quota.test.ts:53:40
+✖ menolak: waktu sampah setelah T (BUG-003) (0.672023ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 2026-10-01T00:00:00.000Z
+  - null
+  
+      at TestContext.<anonymous> (file:///tmp/w/miyunime-creator-hub/test/unit-quota.test.ts:53:78)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 2026-10-01T00:00:00.000Z,
+    expected: null,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

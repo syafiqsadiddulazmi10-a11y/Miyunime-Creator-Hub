@@ -1,0 +1,15 @@
+RIWAYAT COMMIT BRANCH v1.0_dev (hasil nyata npm test di setiap commit)
+Repo simulasi lokal; hash akan berbeda di repo GitHub Anda. Kolom: commit | status | ringkasan tes | pesan commit
+======================================================================================================================
+e421df6 | MERAH  | # tests 83 # pass 77 # fail 6  | test(BUG-001): tulis tes yang mereproduksi seed menghapus berkas DB
+c04cc55 | HIJAU  | # tests 83 # pass 83 # fail 0  | fix(BUG-001): seed mengganti isi DB tanpa menghapus berkas + busy_timeout
+7646d63 | MERAH  | # tests 150 # pass 148 # fail 2  | test(BUG-002): tombol Keluar tampil di halaman login + tes unit pendukung
+894b698 | HIJAU  | # tests 150 # pass 150 # fail 0  | fix(BUG-002): atribut hidden menang atas display bawaan kelas
+106914c | MERAH  | # tests 198 # pass 197 # fail 1  | test(BUG-003): ParseStartDate menerima '2026-10-01Txyz' + tes kuota
+ee0305b | HIJAU  | # tests 198 # pass 198 # fail 0  | fix(BUG-003): validasi bagian waktu ISO pada tanggal mulai kuota
+1412963 | HIJAU  | # tests 342 # pass 342 # fail 0  | test: unit test validasi konten, tautan Instagram, CSV dan filter
+20cb82f | HIJAU  | # tests 421 # pass 421 # fail 0  | test: matriks otorisasi 4 peran x 19 rute
+762bc08 | HIJAU  | # tests 421 # pass 421 # fail 0  | ci: gerbang minimal 200 tes + workflow CI-CD (build -> test -> deploy Fly) + pipeline lokal
+
+Catatan: commit 106914c (MERAH, 198 tes) dan ee0305b (HIJAU, 198 tes) berada di bawah minimum 200 tes.
+Gerbang test-gate baru dipasang di commit terakhir; sejak itu commit dengan < 200 tes otomatis diblokir (lihat pipeline-C).

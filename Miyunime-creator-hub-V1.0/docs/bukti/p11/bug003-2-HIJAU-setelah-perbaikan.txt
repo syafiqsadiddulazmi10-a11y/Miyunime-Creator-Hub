@@ -1,0 +1,62 @@
+▶ UNIT ComputeQuotaEnd: akhir periode kuota dihitung server
+  ✔ WEEKLY 2026-10-01: mingguan biasa (0.850694ms)
+  ✔ WEEKLY 2026-12-28: mingguan melewati pergantian tahun (0.086964ms)
+  ✔ WEEKLY 2028-02-26: mingguan melewati 29 Februari (tahun kabisat) (0.130664ms)
+  ✔ WEEKLY 2026-02-25: mingguan melewati Februari bukan kabisat (1.181253ms)
+  ✔ MONTHLY 2026-10-01: bulanan dari tanggal 1 berakhir di akhir bulan (0.097842ms)
+  ✔ MONTHLY 2026-10-15: bulanan dari pertengahan bulan (0.056705ms)
+  ✔ MONTHLY 2026-12-01: bulanan Desember (0.103139ms)
+  ✔ MONTHLY 2026-12-31: bulanan dari 31 Desember ke Januari (0.107625ms)
+  ✔ MONTHLY 2026-01-31: 31 Januari dipotong ke akhir Februari (28 hari) (0.148123ms)
+  ✔ MONTHLY 2028-01-31: 31 Januari dipotong ke akhir Februari kabisat (29 hari) (0.292637ms)
+  ✔ MONTHLY 2026-03-31: 31 Maret dipotong ke 30 April (0.059682ms)
+  ✔ MONTHLY 2026-05-31: 31 Mei dipotong ke 30 Juni (0.041605ms)
+  ✔ MONTHLY 2026-11-30: 30 November ke Desember (0.039717ms)
+  ✔ periode berikutnya dimulai tepat 1 milidetik setelah akhir (tanpa celah atau tumpang tindih) (0.073289ms)
+  ✔ sepanjang 2 tahun, akhir selalu setelah mulai dengan durasi wajar (mingguan 7 hari, bulanan 27 sampai 31 hari) (2.050375ms)
+✔ UNIT ComputeQuotaEnd: akhir periode kuota dihitung server (6.181775ms)
+▶ UNIT ParseStartDate: tanggal mulai kuota
+  ✔ menerima: tanggal biasa (0.403864ms)
+  ✔ menerima: ISO penuh dengan Z (0.103505ms)
+  ✔ menerima: jam diabaikan (selalu tengah malam UTC) (0.038715ms)
+  ✔ menerima: 29 Februari tahun kabisat (0.034918ms)
+  ✔ menerima: spasi di tepi dipangkas (0.034816ms)
+  ✔ menerima: 31 Desember (0.035463ms)
+  ✔ menolak: tanggal fiktif 30 Februari (0.055228ms)
+  ✔ menolak: 29 Februari bukan tahun kabisat (0.033603ms)
+  ✔ menolak: bulan 13 (0.073564ms)
+  ✔ menolak: bulan 00 (0.043808ms)
+  ✔ menolak: hari 32 (0.034642ms)
+  ✔ menolak: hari 00 (0.03163ms)
+  ✔ menolak: tahun 2 digit (0.030663ms)
+  ✔ menolak: pemisah garis miring (0.029501ms)
+  ✔ menolak: string kosong (0.031203ms)
+  ✔ menolak: teks (0.088918ms)
+  ✔ menolak: null (0.039074ms)
+  ✔ menolak: undefined (0.029977ms)
+  ✔ menolak: angka (0.028847ms)
+  ✔ menolak: objek (0.05925ms)
+  ✔ menolak: waktu sampah setelah T (BUG-003) (0.036218ms)
+  ✔ menolak: teks sampah setelah tanggal (0.030083ms)
+✔ UNIT ParseStartDate: tanggal mulai kuota (1.620936ms)
+▶ UNIT ComputeQuotaStatus: status kuota
+  ✔ target tercapai tepat (0.123278ms)
+  ✔ melebihi target (0.036069ms)
+  ✔ target 0 selalu terpenuhi (0.03396ms)
+  ✔ kurang dan periode masih berjalan (0.036727ms)
+  ✔ belum ada upload dan periode berjalan (0.034236ms)
+  ✔ kurang dan periode sudah lewat (0.033851ms)
+  ✔ nol upload dan periode lewat (0.037293ms)
+  ✔ terpenuhi walau periode sudah lewat (0.033619ms)
+  ✔ batas: akhir periode tepat sama dengan sekarang masih berjalan (0.036518ms)
+  ✔ batas: 1 milidetik setelah akhir periode menjadi terlambat (0.851564ms)
+  ✔ batas: 1 milidetik sebelum akhir periode masih berjalan (0.063251ms)
+✔ UNIT ComputeQuotaStatus: status kuota (1.510547ms)
+ℹ tests 48
+ℹ suites 3
+ℹ pass 48
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 137.07376

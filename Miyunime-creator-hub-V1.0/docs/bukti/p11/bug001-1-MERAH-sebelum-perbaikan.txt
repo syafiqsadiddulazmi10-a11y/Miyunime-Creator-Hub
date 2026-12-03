@@ -1,0 +1,140 @@
+▶ BUG-001: seed harus tetap terlihat oleh server yang sedang berjalan
+  ✖ BUG-001a: koneksi yang sudah terbuka (server) langsung melihat akun hasil seed tanpa restart (182.866911ms)
+  ✖ BUG-001b: seed tidak menghapus (unlink) berkas database yang sedang dipegang proses lain (180.310573ms)
+  ✖ BUG-001c: sandi dari DEMO_PASSWORD berlaku untuk semua akun demo (180.337663ms)
+  ✖ BUG-001d: seed bisa diulang (idempoten): jumlah data tetap sama dan ID kembali mulai dari 1 (347.458063ms)
+  ✖ BUG-001e: seed menghapus sesi lama dan log lama (tidak ada token yatim milik pengguna yang sudah dihapus) (176.996456ms)
+  ✖ BUG-001f: pesan seed menyebut lokasi berkas yang sebenarnya, bukan teks tetap (168.118302ms)
+✖ BUG-001: seed harus tetap terlihat oleh server yang sedang berjalan (1237.117715ms)
+ℹ tests 6
+ℹ suites 1
+ℹ pass 0
+ℹ fail 6
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1385.189619
+
+✖ failing tests:
+
+test at test/seed.test.ts:20:3
+✖ BUG-001a: koneksi yang sudah terbuka (server) langsung melihat akun hasil seed tanpa restart (182.866911ms)
+  AssertionError [ERR_ASSERTION]: server harus melihat 5 akun (1 admin + 4 creator) tanpa dibuka ulang
+  
+  0 !== 5
+  
+      at TestContext.<anonymous> (file:///tmp/w/miyunime-creator-hub/test/seed.test.ts:26:12)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.start (node:internal/test_runner/test:944:17)
+      at node:internal/test_runner/test:1440:71
+      at node:internal/per_context/primordials:466:82
+      at new Promise (<anonymous>)
+      at new SafePromise (node:internal/per_context/primordials:435:3)
+      at node:internal/per_context/primordials:466:9
+      at Array.map (<anonymous>) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 5,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/seed.test.ts:30:3
+✖ BUG-001b: seed tidak menghapus (unlink) berkas database yang sedang dipegang proses lain (180.310573ms)
+  AssertionError [ERR_ASSERTION]: berkas yang dihapus akan berjumlah 0 link: server tertinggal di berkas lama
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (file:///tmp/w/miyunime-creator-hub/test/seed.test.ts:36:12)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1442:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/seed.test.ts:40:3
+✖ BUG-001c: sandi dari DEMO_PASSWORD berlaku untuk semua akun demo (180.337663ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + []
+  - [
+  -   'admin@miyunime.id',
+  -   'aiko@miyunime.id',
+  -   'raka@miyunime.id',
+  -   'sari@miyunime.id',
+  -   'dewi@miyunime.id'
+  - ]
+  
+      at TestContext.<anonymous> (file:///tmp/w/miyunime-creator-hub/test/seed.test.ts:45:12)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ 'admin@miyunime.id', 'aiko@miyunime.id', 'raka@miyunime.id', 'sari@miyunime.id', 'dewi@miyunime.id' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/seed.test.ts:53:3
+✖ BUG-001d: seed bisa diulang (idempoten): jumlah data tetap sama dan ID kembali mulai dari 1 (347.458063ms)
+  TypeError: Cannot read properties of undefined (reading 'Id')
+      at TestContext.<anonymous> (file:///tmp/w/miyunime-creator-hub/test/seed.test.ts:60:116)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+
+test at test/seed.test.ts:64:3
+✖ BUG-001e: seed menghapus sesi lama dan log lama (tidak ada token yatim milik pengguna yang sudah dihapus) (176.996456ms)
+  Error: FOREIGN KEY constraint failed
+      at TestContext.<anonymous> (file:///tmp/w/miyunime-creator-hub/test/seed.test.ts:68:122)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    code: 'ERR_SQLITE_ERROR',
+    errcode: 787,
+    errstr: 'constraint failed'
+  }
+
+test at test/seed.test.ts:76:3
+✖ BUG-001f: pesan seed menyebut lokasi berkas yang sebenarnya, bukan teks tetap (168.118302ms)
+  AssertionError [ERR_ASSERTION]: Data demo dibuat di data/miyunime.db: 1 admin dan 4 creator (Aiko, Raka, Sari, Dewi)
+  Akun demo (kata sandi semua: SandiUji-123): admin@miyunime.id, aiko@miyunime.id, raka@miyunime.id, sari@miyunime.id, dewi@miyunime.id
+  
+      at TestContext.<anonymous> (file:///tmp/w/miyunime-creator-hub/test/seed.test.ts:79:12)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

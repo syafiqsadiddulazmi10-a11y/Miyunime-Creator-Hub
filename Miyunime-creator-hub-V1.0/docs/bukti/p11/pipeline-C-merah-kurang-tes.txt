@@ -1,0 +1,26 @@
+
+ PIPELINE  branch=demo/gagal-kurang-tes  commit=cb5d37c
+           "chore: hapus beberapa berkas tes (SENGAJA untuk demo gerbang jumlah te"
+ ------------------------------------------------------------
+ [ OK ] 1. Install (npm ci)               0s
+ [ OK ] 2. Build (npm run build)          1s
+ [FAIL] 3. Unit test (gerbang 200)        8s
+        | 
+        | === GERBANG TES ===
+        |   Berkas tes             14
+        |   Total tes              194
+        |   Lulus                  194
+        |   Gagal                  0
+        |   Dibatalkan/dilewati    0/0
+        |   Minimum yang diwajibkan 200
+        | 
+        | HASIL: GAGAL, deploy DIBLOKIR
+        |   - jumlah tes 194 di bawah minimum 200
+        |   (log lengkap: test-results.log)
+ [ - ] 4. Deploy ke live                  DILEWATI
+ [ - ] 5. Smoke test live                 DILEWATI
+ ------------------------------------------------------------
+ HASIL   : MERAH di tahap "3. Unit test (gerbang 200)".
+ EFEK    : tahap setelahnya DILEWATI, tidak ada deploy.
+ VERSI LIVE: 762bc08 (TIDAK BERUBAH, pengguna tetap memakai versi hijau terakhir)
+
