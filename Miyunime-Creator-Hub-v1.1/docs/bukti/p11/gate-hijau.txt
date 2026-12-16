@@ -1,0 +1,9 @@
+=== GERBANG TES ===
+  Berkas tes             17
+  Total tes              421
+  Lulus                  421
+  Gagal                  0
+  Dibatalkan/dilewati    0/0
+  Minimum yang diwajibkan 200
+
+HASIL: SEMUA 421 TES LULUS (minimum 200 terpenuhi), boleh lanjut deploy

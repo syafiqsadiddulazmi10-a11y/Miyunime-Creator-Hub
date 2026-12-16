@@ -1,0 +1,13 @@
+
+ PIPELINE  branch=v1.0_dev  commit=762bc08
+           "ci: gerbang minimal 200 tes + workflow CI-CD (build -> test -> deploy "
+ ------------------------------------------------------------
+ [ OK ] 1. Install (npm ci)               1s
+ [ OK ] 2. Build (npm run build)          0s
+ [ OK ] 3. Unit test (gerbang 200)        11s
+ [ OK ] 4. Deploy ke live                 1s
+ [ OK ] 5. Smoke test live                0s
+ ------------------------------------------------------------
+ HASIL   : HIJAU. Deploy berhasil.
+ VERSI LIVE: (belum ada)  ->  762bc08
+

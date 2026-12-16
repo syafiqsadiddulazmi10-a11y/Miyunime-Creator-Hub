@@ -1,0 +1,25 @@
+*   122fd1b (HEAD -> v1.1) Merge v1.0 ke v1.1
+|\  
+| *   d3c47da (v1.0) Merge v1.0_dev: perbaikan rujukan dokumen
+| |\  
+| | * e63a152 (v1.0_dev) docs: rujukan workflow ci-cd.yml dan dokumen P11 di README
+* | | 52c3330 chore(v1.1): potong branch v1.1 dari v1.0.1, versi paket 1.1.0, perbarui CHANGELOG
+|/ /  
+* | 9461cd1 (tag: v1.0.1) Merge pull request #1 dari v1.0_dev: perbaikan BUG-001..003, gerbang 200 tes, CI-CD
+|\| 
+| * c0a639d docs(P11): laporan bug, panduan CI/CD dan screenshot, changelog, sinkron angka tes
+| | * cb5d37c (demo/gagal-kurang-tes) chore: hapus beberapa berkas tes (SENGAJA untuk demo gerbang jumlah tes)
+| |/  
+| | * c86feab (demo/gagal-bug-aturan-kuota) feat: ubah aturan keterlambatan kuota (SENGAJA SALAH untuk demo pipeline merah)
+| |/  
+| * 762bc08 ci: gerbang minimal 200 tes + workflow CI-CD (build -> test -> deploy Fly) + pipeline lokal
+| * 20cb82f test: matriks otorisasi 4 peran x 19 rute
+| * 1412963 test: unit test validasi konten, tautan Instagram, CSV dan filter
+| * ee0305b fix(BUG-003): validasi bagian waktu ISO pada tanggal mulai kuota
+| * 106914c test(BUG-003): ParseStartDate menerima '2026-10-01Txyz' + tes kuota
+| * 894b698 fix(BUG-002): atribut hidden menang atas display bawaan kelas
+| * 7646d63 test(BUG-002): tombol Keluar tampil di halaman login + tes unit pendukung
+| * c04cc55 fix(BUG-001): seed mengganti isi DB tanpa menghapus berkas + busy_timeout
+| * e421df6 test(BUG-001): tulis tes yang mereproduksi seed menghapus berkas DB
+|/  
+* b50060a (tag: v1.0.0) release: v1.0 (MVP: fitur 1-9, keamanan, build)
