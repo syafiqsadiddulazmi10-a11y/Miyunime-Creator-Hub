@@ -1,0 +1,22 @@
+{
+  "name": "miyunime-creator-hub",
+  "version": "1.0.2",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "seed": "node src/seed.ts",
+    "start": "node src/server-main.ts",
+    "build": "node scripts/build.mjs",
+    "test": "node --test \"test/*.test.ts\"",
+    "verify": "npm run build && npm run test:gate",
+    "test:gate": "node scripts/test-gate.mjs",
+    "build:vercel": "node scripts/build-vercel.mjs",
+    "vercel-build": "npm run test:gate && npm run build:vercel"
+  },
+  "dependencies": {
+    "@libsql/client": "^0.14.0"
+  }
+}
