@@ -1,0 +1,16 @@
+▶ BUG-001: seed harus tetap terlihat oleh server yang sedang berjalan
+  ✔ BUG-001a: koneksi yang sudah terbuka (server) langsung melihat akun hasil seed tanpa restart (167.626727ms)
+  ✔ BUG-001b: seed tidak menghapus (unlink) berkas database yang sedang dipegang proses lain (161.111317ms)
+  ✔ BUG-001c: sandi dari DEMO_PASSWORD berlaku untuk semua akun demo (454.706867ms)
+  ✔ BUG-001d: seed bisa diulang (idempoten): jumlah data tetap sama dan ID kembali mulai dari 1 (311.851587ms)
+  ✔ BUG-001e: seed menghapus sesi lama dan log lama (tidak ada token yatim milik pengguna yang sudah dihapus) (303.896371ms)
+  ✔ BUG-001f: pesan seed menyebut lokasi berkas yang sebenarnya, bukan teks tetap (146.656714ms)
+✔ BUG-001: seed harus tetap terlihat oleh server yang sedang berjalan (1546.823656ms)
+ℹ tests 6
+ℹ suites 1
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1721.530974
