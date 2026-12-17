@@ -5,11 +5,12 @@
 import { spawnSync } from 'node:child_process';
 import { readdirSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
+import { CleanEnv, RemovedNames } from './clean-env.mjs';
 
 const root = resolve(import.meta.dirname, '..');
 const min = Number(process.env.MIN_TESTS ?? 200);
 const files = readdirSync(join(root, 'test')).filter(f => f.endsWith('.test.ts')).sort().map(f => join('test', f));
-const run = spawnSync(process.execPath, ['--test', '--test-reporter=tap', ...files], { cwd: root, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+const run = spawnSync(process.execPath, ['--test', '--test-reporter=tap', ...files], { cwd: root, env: CleanEnv(), encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
 const output = `${run.stdout}${run.stderr}`;
 writeFileSync(join(root, 'test-results.log'), output);
 
@@ -25,6 +26,7 @@ line('Lulus', pass);
 line('Gagal', fail);
 line('Dibatalkan/dilewati', `${cancelled}/${skipped + todo}`);
 line('Minimum yang diwajibkan', min);
+line('Env deployment diabaikan', RemovedNames().join(', ') || '-');
 
 const problems = [];
 if (Number.isNaN(total)) problems.push('ringkasan tes tidak terbaca (runner tes gagal berjalan)');
