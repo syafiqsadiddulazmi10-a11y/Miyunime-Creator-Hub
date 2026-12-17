@@ -6,10 +6,11 @@
   "outputDirectory": "public",
   "regions": ["sin1"],
   "functions": {
-  "api/[...path].js": { "maxDuration": 10 }
+    "api/index.js": { "maxDuration": 10 }
   },
   "rewrites": [
-    { "source": "/healthz", "destination": "/api/healthz" }
+    { "source": "/healthz", "destination": "/api/healthz" },
+    { "source": "/api/(.*)", "destination": "/api/index" }
   ],
   "headers": [
     {
