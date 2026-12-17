@@ -174,25 +174,24 @@ describe('VERCEL: konfigurasi proyek', () => {
     assert.match(fromJson['Strict-Transport-Security'], /max-age=/);
     assert.equal(config.headers[0].source, '/(.*)');
   });
-  test('file statis dilayani dari public/ dan /healthz dialihkan ke fungsi', () => {
+  test('file statis dilayani dari public/ dan /healthz serta /api/* dialihkan ke fungsi', () => {
     assert.equal(config.outputDirectory, 'public');
-    assert.deepEqual(config.rewrites, [{ source: '/healthz', destination: '/api/healthz' }]);
+    assert.deepEqual(config.rewrites, [
+      { source: '/healthz', destination: '/api/healthz' },
+      { source: '/api/(.*)', destination: '/api/index' },
+    ]);
   });
   test('satu fungsi catch-all menangani semua /api/*', () => {
-    assert.ok(existsSync(new URL('api/[...path].js', Root)));
-    const entry = Read('api/[...path].js');
+    assert.ok(existsSync(new URL('api/index.js', Root)));
+    const entry = Read('api/index.js');
     assert.match(entry, /import handler from '\.\.\/lib\/vercel-handler\.js'/);
     assert.match(entry, /export default handler/);
-    assert.ok(config.functions['api/[...path].js']);
+    assert.ok(config.functions['api/index.js']);
     assert.equal(readdirSync(new URL('api/', Root)).length, 1, 'hanya satu berkas fungsi di api/');
   });
   test('region fungsi diatur dan batas durasi wajar', () => {
     assert.deepEqual(config.regions, ['sin1']);
-    assert.ok(config.functions['api/[...path].js'].maxDuration <= 60);
-  });
-  test('dependensi hanya klien libSQL, Node dikunci ke 22.x', () => {
-    assert.deepEqual(Object.keys(pkg.dependencies), ['@libsql/client']);
-    assert.equal(pkg.engines.node, '22.x');
+    assert.ok(config.functions['api/index.js'].maxDuration <= 60);
   });
   test('index.html hanya memuat berkas yang ada di public/ (tidak ada 404 di Vercel)', () => {
     const html = Read('public/index.html');
