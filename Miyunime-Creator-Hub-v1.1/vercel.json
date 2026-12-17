@@ -9,8 +9,9 @@
   "api/[...path].js": { "maxDuration": 10 }
   },
   "rewrites": [
-  { "source": "/healthz", "destination": "/api/healthz" }
-  ]
+    { "source": "/healthz", "destination": "/api/healthz" }
+  ],
+  "headers": [
     {
       "source": "/(.*)",
       "headers": [
